@@ -6,6 +6,12 @@ Its default persona is **ODIN**, a calm, stoic butler, and the Python package is
 
 > **Status: early.** This is the first public release of a one-person project. It works on the author's Windows 11 laptop and is covered by an automated test suite, but expect rough edges. Windows only for now. **Help is very welcome, especially on making it easier to run on other people's machines (see below).**
 
+## Why Allfred
+
+**Your busy work, handled while you're away.** Allfred keeps working in the background on the things you're too busy to do every day: preparing job applications, drafting replies, tracking deadlines and keeping you on top of your day.
+
+**A brain you own, on a computer you control.** Online assistants need your passwords, personal details and payment information, and anything online can be breached. Allfred runs its AI on your own machine. Your credentials, personal details and payment information stay on your computer and never reach the AI or any cloud service. Because the AI lives on your own hardware, it's easy to trust.
+
 ## What it can do
 
 - **Voice and hotkey:** press `Ctrl+Shift+Space` or say the wake word. Speech-to-text uses Whisper (CPU), speech uses Kokoro (local neural voice) with a Windows voice fallback.
