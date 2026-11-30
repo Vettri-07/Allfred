@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Your private settings and secrets: never commit these
+config.toml
+secrets/
+*.token
+*.key
+
+# Runtime data: logs, notes, voice and speech models, reminders, task queues, inbox
+data/
+knowledge/
+inbox/
+*.log
+setup_log.txt
+
+# Personal working notes
+tasks-for-claude.md
+STATUS*.md

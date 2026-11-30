@@ -1,0 +1,106 @@
+# ODIN local assistant - settings. Edit, then restart Odin (tray icon -> Quit, run again).
+user_name = "boss"
+
+[brain]
+backend = "ollama"
+url = "http://127.0.0.1:11434"
+model = "qwen3.5:4b"        # also installed: gemma4:e2b
+keep_alive = "10m"          # how long the model stays in VRAM after the last use
+timeout_s = 90
+history_turns = 6
+
+[voice]
+hotkey = "ctrl+shift+space"
+hotkey_fallbacks = ["ctrl+alt+space", "ctrl+alt+o"]   # tried in order if the first is taken by another program
+mic = ""                    # part of a mic name, e.g. "CX80U". Empty = Windows default
+whisper_model = "small.en"  # tiny.en / base.en / small.en / medium.en
+whisper_device = "cpu"      # CPU on purpose: keeps the 6 GB GPU free for Ollama / ComfyUI
+whisper_compute = "int8"
+silence_s = 1.1             # silence that ends your sentence (higher = he waits longer for you to finish; lower = answers sooner)
+max_record_s = 12
+no_speech_timeout_s = 6
+speak = true
+wake_model = "base.en"           # Whisper model for the name check. "" = same as whisper_model. A smaller one ("base.en", "tiny.en") is much faster
+fast_commands = true         # transcribe commands with wake_model first; the accurate model only re-checks when unsure or for notes/searches/file finds
+wake_word = true            # say "Odin" (first word) and he listens. Tray menu can switch it off at any time.
+wake_max_s = 6.0            # only short utterances are checked for the name; longer speech is ignored without a transcript
+wake_silence_s = 0.9        # pause that ends an utterance for the wake check (lets you pause mid-sentence after 'Odin')
+wake_max_per_min = 10       # cap on wake checks per minute (CPU guard in a noisy room)
+tts_engine = "kokoro"       # "kokoro" = ODIN's neural voice (local, CPU). "winrt" = Windows Ravi / Heera.
+tts_volume = 1.0
+# --- the Allfather voice (used when tts_engine = "kokoro")
+kokoro_voice = "bm_lewis"   # British male: bm_lewis, bm_george, bm_fable, bm_daniel
+kokoro_speed = 0.82         # 1.0 normal; lower = slower, more deliberate (the pitch drop slows him a little more)
+god_pitch = 0.90            # < 1 deepens (0.90 is about -1.8 semitones); 1.0 = natural
+god_bass = 0.35             # low-end weight, 0 = none
+god_reverb = 0.20           # stone-hall tail, 0 = dry
+# --- Windows fallback voice (used if Kokoro fails, or tts_engine = "winrt")
+tts_voice = "Ravi"          # Ravi = male, Heera = female
+tts_rate = -0.1             # -1.0 slow ... 1.0 fast
+tts_pitch = -0.2            # -1.0 deeper ... 1.0 higher
+preload_stt = true          # load Whisper at startup so the first command is fast
+conversation = true         # after he answers he keeps listening, so you can just keep talking without saying "Odin" each time
+followup_s = 7.0            # how long he waits for you to speak again before going back to waiting for his name
+followup_max_turns = 6      # replies in a row before he goes back to waiting for his name
+
+[companion]
+patrol = true
+speed = 1.4
+scale = 1.0
+greet_on_start = true
+
+[apps]
+browser = "Dia"             # used for web searches / sites. Falls back to the Windows default browser
+browser_path = "~/AppData/Local/Microsoft/WindowsApps/Dia.exe"
+
+[paths]
+data_dir = "data"
+# Odin may only open, list and search inside these folders (plus every internal drive when allow_all_drives = true).
+allowed_folders = ["~/Documents", "~/Downloads", "~/Desktop", "~/Pictures"]
+allow_all_drives = true     # every folder on every internal drive (C:, E:, F: ...), except the deny list below
+deny_folders = ["C:/Windows", "C:/Program Files", "C:/Program Files (x86)", "C:/ProgramData", "~/AppData", "~/.ssh", "~/.aws", "~/.gnupg"]
+
+[app_aliases]               # your shorthand -> the app's name. Partial names already work; add only odd ones.
+"vs code" = "visual studio code"
+vscode = "visual studio code"
+cad = "autocad"
+ps = "photoshop"
+
+[folder_aliases]
+downloads = "~/Downloads"
+documents = "~/Documents"
+desktop = "~/Desktop"
+pictures = "~/Pictures"
+
+[ping]
+enabled = false
+topic = ""
+
+
+[remote]
+enabled = false
+owner_id = ""
+
+[keepalive]
+# ODIN starts Dia (never closes it) so Claude's scheduled LinkedIn/Fiverr tasks find it open and logged in.
+# Times are 5 minutes before each scheduled Claude browser task. Edit, then restart ODIN.
+enabled = false
+on_start = true
+times = ["11:37", "14:13", "16:21"]
+
+[upkeep]
+# Idle app closer. "log" = only write what it would close; "close" = politely ask idle apps to close (unsaved work keeps them open).
+idle_closer = "log"
+idle_hours = 5.0
+protected = ["Dia", "chrome", "Spotify", "WhatsApp"]
+
+# Channels of the ODIN HQ Discord server: kind -> channel name. A kind with no route goes to the DM.
+# "listen" = channels ODIN also reads your orders from (only your own account is obeyed).
+[remote.routes]
+gig = "gig-desk"
+
+# The gig desk: reads Fiverr / Upwork notification emails (read-only), scam-checks them, drafts replies. It sends nothing.
+# Run  .venv\Scripts\python.exe tools\gmail_setup.py  once: it asks for a Gmail app password and turns this on.
+[gigs]
+enabled = false
+email = ""
