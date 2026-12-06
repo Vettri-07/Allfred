@@ -566,7 +566,7 @@ class Brain:
         self.keep_alive = b.get("keep_alive", "10m")
         self.timeout = b.get("timeout_s", 30)
         self.max_hist = min(int(b.get("history_turns", 3)) * 2, 6)
-        self.num_ctx = int(b.get("num_ctx", 2048))
+        self.num_ctx = int(b.get("num_ctx", 4096))
         self.num_batch = int(b.get("num_batch", 128))
         self.num_thread = int(b.get("num_thread", 0) or min(os.cpu_count() or 4, 8))
         self.user = cfg.get("user_name", "Boss")
