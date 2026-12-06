@@ -45,24 +45,22 @@ _NUM = r"(\d+(?:\.\d+)?|forty five|a|an|one|two|three|four|five|six|seven|eight|
 _DUR = re.compile(_NUM + r"\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b", re.I)
 
 SITES = {
-    "youtube": "[https://www.youtube.com](https://www.youtube.com)",
-    "gmail": "[https://mail.google.com](https://mail.google.com)",
-    "github": "[https://github.com](https://github.com)",
-    "google": "[https://www.google.com](https://www.google.com)",
-    "maps": "[https://maps.google.com](https://maps.google.com)",
-    "gemini": "[https://gemini.google.com](https://gemini.google.com)",
-    "claude": "[https://claude.ai](https://claude.ai)",
-    "fiverr": "[https://www.fiverr.com](https://www.fiverr.com)",
-    "upwork": "[https://www.upwork.com](https://www.upwork.com)",
-    "linkedin": "[https://www.linkedin.com](https://www.linkedin.com)",
-    "instagram": "[https://www.instagram.com](https://www.instagram.com)",
-    "drive": "[https://drive.google.com](https://drive.google.com)",
-    "google drive": "[https://drive.google.com](https://drive.google.com)",
-    "canva": "[https://www.canva.com](https://www.canva.com)",
-    "chatgpt": "[https://chatgpt.com](https://chatgpt.com)",
+    "youtube": "https://www.youtube.com",
+    "gmail": "https://mail.google.com",
+    "github": "https://github.com",
+    "google": "https://www.google.com",
+    "maps": "https://maps.google.com",
+    "gemini": "https://gemini.google.com",
+    "claude": "https://claude.ai",
+    "fiverr": "https://www.fiverr.com",
+    "upwork": "https://www.upwork.com",
+    "linkedin": "https://www.linkedin.com",
+    "instagram": "https://www.instagram.com",
+    "drive": "https://drive.google.com",
+    "google drive": "https://drive.google.com",
+    "canva": "https://www.canva.com",
+    "chatgpt": "https://chatgpt.com",
 }
-
-
 def parse_duration(text: str) -> int | None:
     """'5 minutes' -> 300. Returns seconds or None."""
     t = text.lower()
