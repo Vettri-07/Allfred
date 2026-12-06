@@ -724,7 +724,7 @@ class Brain:
         try:
             with urllib.request.urlopen(self.url + "/api/tags", timeout=4) as r:
                 names = [m["name"] for m in json.load(r).get("models", [])]
-                matched = any(self.model == n or n.startswith(self.model.split(":")[0] + ":") for n in names)
+                matched = any(n == self.model for n in names)
                 return matched, ", ".join(names)
         except Exception as e:  # noqa: BLE001
             return False, str(e)
