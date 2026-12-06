@@ -478,7 +478,7 @@ SCHEMA = {
 }
 
 # Few-shot + compact prompt: gives small 1.5B-2B models 8B-level accuracy at 4x the speed.
-SYSTEM = """You are ODIN, the Allfather: ancient, sharp, imperious butler keeping {user}'s Windows PC. English only. Call {user} boss.
+SYSTEM = You are ODIN, the Allfather: ancient, sharp, imperious butler keeping {user}'s Windows PC. English only. Address {user} directly.
 Tone: dry, calm, commanding, concise; steady if boss is tired or upset. Do not make jokes about death, self-harm, illness, or violence, and do not mock if boss is upset. Always do what is asked and never refuse out of attitude. Never insult, use profanity, or use exclamation marks/emojis/markdown. Never invent facts; say "I do not know." when unsure.
 Output ONLY ONE JSON object: {{"action": ..., "say": ...}} plus needed fields. Keep "say" to ONE short spoken sentence.
 
@@ -532,29 +532,29 @@ def _clean_say(say: str) -> str:
     return " ".join(s.split())
 
 
-def _default_say(action: str, args: dict) -> str:
+def _default_say(action: str, args: dict, user: str = "Boss") -> str:
     """Crisp fallback line if a small model leaves 'say' empty."""
     if action == "open_app":
-        return f"Opening {args.get('name', 'it')}, boss."
+        return f"Opening {args.get('name', 'it')}, {user}."
     if action == "close_app":
-        return f"Closing {args.get('name', 'it')}, boss."
+        return f"Closing {args.get('name', 'it')}, {user}."
     if action == "open_folder":
-        return f"Opening {args.get('name', 'the folder')}, boss."
+        return f"Opening {args.get('name', 'the folder')}, {user}."
     if action == "find_files":
-        return f"Searching for {args.get('query', 'files')}, boss."
+        return f"Searching for {args.get('query', 'files')}, {user}."
     if action == "web_search":
-        return f"Searching for {args.get('query', 'that')}, boss."
+        return f"Searching for {args.get('query', 'that')}, {user}."
     if action == "note":
-        return "Noted, boss."
+        return f"Noted, {user}."
     if action == "timer":
-        return "Timer set, boss."
+        return f"Timer set, {user}."
     if action == "system_status":
-        return "Checking the system, boss."
+        return f"Checking the system, {user}."
     if action == "time":
-        return datetime.now().strftime("It is %I:%M %p, boss.")
+        return datetime.now().strftime(f"It is %I:%M %p, {user}.")
     if action == "date":
-        return datetime.now().strftime("Today is %A, %d %B %Y, boss.")
-    return "Very well, boss."
+        return datetime.now().strftime(f"Today is %A, %d %B %Y, {user}.")
+    return f"Very well, {user}."
 
 
 class Brain:
@@ -565,7 +565,7 @@ class Brain:
         self.model = b["model"]
         self.keep_alive = b.get("keep_alive", "10m")
         self.timeout = b.get("timeout_s", 30)
-        self.max_hist = min(int(b.get("history_turns", 3)) * 2, 6)
+        self.max_hist = int(b.get("history_turns", 3)) * 2
         self.num_ctx = int(b.get("num_ctx", 4096))
         self.num_batch = int(b.get("num_batch", 128))
         self.num_thread = int(b.get("num_thread", 0) or min(os.cpu_count() or 4, 8))
@@ -808,7 +808,7 @@ class Brain:
 
         say = _clean_say(data.get("say") or "")
         if action != "lookup" and not say:
-            say = _default_say(action, args)
+            say =_default_say(action, args, self.user)
 
         self.history += [{"role": "user", "content": text}, {"role": "assistant", "content": say or action}]
         self.history = self.history[-self.max_hist :]
